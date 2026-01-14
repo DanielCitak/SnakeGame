@@ -6,6 +6,7 @@ public class snakeMove : MonoBehaviour
 {
     [SerializeField] private Sprite snakeSprite;
     private Vector2Int direction;
+    private bool directionSelect = false;
     
     public List<GameObject> tailSegments = new List<GameObject>();
     private List<Vector3> previousTailSegmentsPositions = new List<Vector3>();
@@ -26,34 +27,42 @@ public class snakeMove : MonoBehaviour
         if (timer >= maxTimer)
         {
             transform.position += new Vector3(direction.x, direction.y, 0);
+            directionSelect = false;
             timer -= maxTimer;
             handleTailMovement();
         }
-        handleDirectionChange();
+        handleDirectionChange(directionSelect);
         
 
         
 
     }
-    void handleDirectionChange()
+    void handleDirectionChange(bool directionSelected)
     {
         // Change direction based on WASD input
         
-        if(Input.GetKeyDown(KeyCode.W) && direction != Vector2Int.down)
+        if (!directionSelected)
         {
-            direction = Vector2Int.up;
-        }
-        else if(Input.GetKeyDown(KeyCode.S) && direction != Vector2Int.up)
-        {
-            direction = Vector2Int.down;
-        }
-        else if(Input.GetKeyDown(KeyCode.A) && direction != Vector2Int.right)
-        {
-            direction = Vector2Int.left;
-        }
-        else if(Input.GetKeyDown(KeyCode.D) && direction != Vector2Int.left)
-        {
-            direction = Vector2Int.right;
+            if (Input.GetKeyDown(KeyCode.W) && direction != Vector2Int.down)
+            {
+                directionSelect = true;
+                direction = Vector2Int.up;
+            }
+            else if (Input.GetKeyDown(KeyCode.S) && direction != Vector2Int.up)
+            {
+                directionSelect = true;
+                direction = Vector2Int.down;
+            }
+            else if (Input.GetKeyDown(KeyCode.A) && direction != Vector2Int.right)
+            {
+                directionSelect = true;
+                direction = Vector2Int.left;
+            }
+            else if (Input.GetKeyDown(KeyCode.D) && direction != Vector2Int.left)
+            {
+                directionSelect = true;
+                direction = Vector2Int.right;
+            }
         }
     }
 

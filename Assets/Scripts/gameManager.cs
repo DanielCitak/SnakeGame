@@ -16,6 +16,8 @@ public class gameManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        gameGridSize = new Vector2Int(Mathf.FloorToInt(Camera.main.orthographicSize * 2f * Camera.main.aspect), Mathf.FloorToInt(Camera.main.orthographicSize * 2f));
+        Camera.main.transform.position = new Vector3(Camera.main.orthographicSize * Camera.main.aspect, Camera.main.orthographicSize,-10);
         score = 0;
         SpawnFruit();
         fruitPos = fruit.transform.position - new Vector3(0.5f,0.5f,0);
@@ -46,7 +48,7 @@ public class gameManager : MonoBehaviour
                 gameOver();
             }
         }
-        if(snake.transform.position.x>= gameGridSize.x +1 || snake.transform.position.y>= gameGridSize.y +1 || snake.transform.position.x<=-1 || snake.transform.position.y <= -1)
+        if(snake.transform.position.x>= gameGridSize.x +1 || snake.transform.position.y>= gameGridSize.y || snake.transform.position.x<=-1 || snake.transform.position.y <= -1)
         {
             gameOver();
         } 
